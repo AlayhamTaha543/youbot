@@ -1,0 +1,50 @@
+running develop
+Removing /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot-control.egg-link (link to .)
+running egg_info
+writing ../../build/youbot_control/youbot_control.egg-info/PKG-INFO
+writing dependency_links to ../../build/youbot_control/youbot_control.egg-info/dependency_links.txt
+writing entry points to ../../build/youbot_control/youbot_control.egg-info/entry_points.txt
+writing requirements to ../../build/youbot_control/youbot_control.egg-info/requires.txt
+writing top-level names to ../../build/youbot_control/youbot_control.egg-info/top_level.txt
+reading manifest file '../../build/youbot_control/youbot_control.egg-info/SOURCES.txt'
+writing manifest file '../../build/youbot_control/youbot_control.egg-info/SOURCES.txt'
+running build
+running build_py
+copying youbot_control/youbot_driver.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control
+running install
+running install_lib
+creating /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/pick_mission.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/youbot_driver.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/__init__.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/pick_cube.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+creating /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/color_reader/color_detector.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/color_reader/__init__.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/color_reader/position_mapper.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/color_reader/camera_node.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/color_reader/color_converter.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/color_reader/color_reader_node.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader
+copying /home/alayham/ros2_ws/build/youbot_control/build/lib/color_reader/sequence_validator.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/pick_mission.py to pick_mission.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/youbot_driver.py to youbot_driver.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/pick_cube.py to pick_cube.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader/color_detector.py to color_detector.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader/position_mapper.py to position_mapper.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader/camera_node.py to camera_node.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader/color_converter.py to color_converter.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader/color_reader_node.py to color_reader_node.cpython-312.pyc
+byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/color_reader/sequence_validator.py to sequence_validator.cpython-312.pyc
+running install_data
+copying resource/youbot_control -> /home/alayham/ros2_ws/install/youbot_control/share/ament_index/resource_index/packages
+copying package.xml -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control
+copying launch/robot1_launch.py -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/launch
+copying resource/youbot.urdf -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/resource
+running install_egg_info
+Copying ../../build/youbot_control/youbot_control.egg-info to /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control-0.0.0-py3.12.egg-info
+running install_scripts
+Installing pick_cube script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+Installing pick_mission script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+writing list of installed files to '/home/alayham/ros2_ws/build/youbot_control/install.log'

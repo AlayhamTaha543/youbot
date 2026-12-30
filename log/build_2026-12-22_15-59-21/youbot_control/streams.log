@@ -1,0 +1,25 @@
+[0.969s] Invoking command in '/home/alayham/ros2_ws/src/youbot_control': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/youbot_control build --build-base /home/alayham/ros2_ws/build/youbot_control/build install --record /home/alayham/ros2_ws/build/youbot_control/install.log --install-scripts $base/lib/youbot_control --single-version-externally-managed install_data
+[1.297s] running egg_info
+[1.321s] writing ../../build/youbot_control/youbot_control.egg-info/PKG-INFO
+[1.322s] writing dependency_links to ../../build/youbot_control/youbot_control.egg-info/dependency_links.txt
+[1.322s] writing entry points to ../../build/youbot_control/youbot_control.egg-info/entry_points.txt
+[1.322s] writing requirements to ../../build/youbot_control/youbot_control.egg-info/requires.txt
+[1.322s] writing top-level names to ../../build/youbot_control/youbot_control.egg-info/top_level.txt
+[1.367s] reading manifest file '../../build/youbot_control/youbot_control.egg-info/SOURCES.txt'
+[1.368s] writing manifest file '../../build/youbot_control/youbot_control.egg-info/SOURCES.txt'
+[1.368s] running build
+[1.368s] running build_py
+[1.368s] copying youbot_control/youbot_driver.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control
+[1.369s] running install
+[1.377s] running install_lib
+[1.400s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/youbot_driver.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+[1.401s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/youbot_driver.py to youbot_driver.cpython-312.pyc
+[1.410s] running install_data
+[1.410s] running install_egg_info
+[1.435s] removing '/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control-0.0.0-py3.12.egg-info' (and everything under it)
+[1.435s] Copying ../../build/youbot_control/youbot_control.egg-info to /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control-0.0.0-py3.12.egg-info
+[1.436s] running install_scripts
+[1.602s] Installing pick_cube script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+[1.602s] Installing pick_mission script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+[1.602s] writing list of installed files to '/home/alayham/ros2_ws/build/youbot_control/install.log'
+[1.637s] Invoked command in '/home/alayham/ros2_ws/src/youbot_control' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/youbot_control build --build-base /home/alayham/ros2_ws/build/youbot_control/build install --record /home/alayham/ros2_ws/build/youbot_control/install.log --install-scripts $base/lib/youbot_control --single-version-externally-managed install_data

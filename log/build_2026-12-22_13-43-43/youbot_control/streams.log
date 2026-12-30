@@ -1,0 +1,18 @@
+[1.878s] Invoking command in '/home/alayham/ros2_ws/build/youbot_control': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/alayham/ros2_ws/build/youbot_control/build --no-deps symlink_data
+[2.420s] running develop
+[2.735s] running egg_info
+[2.764s] writing youbot_control.egg-info/PKG-INFO
+[2.765s] writing dependency_links to youbot_control.egg-info/dependency_links.txt
+[2.765s] writing entry points to youbot_control.egg-info/entry_points.txt
+[2.765s] writing requirements to youbot_control.egg-info/requires.txt
+[2.765s] writing top-level names to youbot_control.egg-info/top_level.txt
+[2.827s] reading manifest file 'youbot_control.egg-info/SOURCES.txt'
+[2.828s] writing manifest file 'youbot_control.egg-info/SOURCES.txt'
+[2.861s] running build_ext
+[2.861s] Creating /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot-control.egg-link (link to .)
+[2.862s] Installing pick_cube script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+[2.862s] Installing pick_mission script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+[2.863s] 
+[2.863s] Installed /home/alayham/ros2_ws/build/youbot_control
+[2.863s] running symlink_data
+[2.913s] Invoked command in '/home/alayham/ros2_ws/build/youbot_control' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/alayham/ros2_ws/build/youbot_control/build --no-deps symlink_data

@@ -1,0 +1,29 @@
+[1.752s] Invoking command in '/home/alayham/ros2_ws/build/youbot_control': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/alayham/ros2_ws/build/youbot_control/build --no-deps symlink_data
+[2.176s] running develop
+[2.397s] running egg_info
+[2.397s] creating youbot_control.egg-info
+[2.418s] writing youbot_control.egg-info/PKG-INFO
+[2.419s] writing dependency_links to youbot_control.egg-info/dependency_links.txt
+[2.419s] writing entry points to youbot_control.egg-info/entry_points.txt
+[2.419s] writing requirements to youbot_control.egg-info/requires.txt
+[2.419s] writing top-level names to youbot_control.egg-info/top_level.txt
+[2.419s] writing manifest file 'youbot_control.egg-info/SOURCES.txt'
+[2.462s] reading manifest file 'youbot_control.egg-info/SOURCES.txt'
+[2.463s] writing manifest file 'youbot_control.egg-info/SOURCES.txt'
+[2.485s] running build_ext
+[2.485s] Creating /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot-control.egg-link (link to .)
+[2.486s] Installing pick_cube script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+[2.486s] Installing pick_mission script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+[2.487s] 
+[2.487s] Installed /home/alayham/ros2_ws/build/youbot_control
+[2.487s] running symlink_data
+[2.487s] creating /home/alayham/ros2_ws/install/youbot_control/share/ament_index
+[2.487s] creating /home/alayham/ros2_ws/install/youbot_control/share/ament_index/resource_index
+[2.487s] creating /home/alayham/ros2_ws/install/youbot_control/share/ament_index/resource_index/packages
+[2.487s] symbolically linking /home/alayham/ros2_ws/build/youbot_control/resource/youbot_control -> /home/alayham/ros2_ws/install/youbot_control/share/ament_index/resource_index/packages
+[2.487s] symbolically linking /home/alayham/ros2_ws/build/youbot_control/package.xml -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control
+[2.487s] creating /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/launch
+[2.487s] symbolically linking /home/alayham/ros2_ws/build/youbot_control/launch/robot1_launch.py -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/launch
+[2.487s] creating /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/resource
+[2.488s] symbolically linking /home/alayham/ros2_ws/build/youbot_control/resource/youbot.urdf -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/resource
+[2.523s] Invoked command in '/home/alayham/ros2_ws/build/youbot_control' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/alayham/ros2_ws/build/youbot_control/build --no-deps symlink_data

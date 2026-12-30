@@ -1,0 +1,423 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/kuka/youbot/protos/Youbot.proto"
+
+WorldInfo {
+  basicTimeStep 16
+  contactProperties [
+    ContactProperties {
+      material1 "InteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation -0.785398 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+    ContactProperties {
+      material1 "ExteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation 0.785398 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.5070796537210257 -0.5390094229037734 0.672561571012726 4.382925565175641
+  position -1.9955000982523607 1.7379923040095178 7.4489219088332685
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 5 6
+  wallThickness 0.05
+  wallHeight 0.3
+}
+DEF ROBOT_1 Youbot {
+  hidden position_0_0 49.45126582681069
+  hidden position_0_1 12.282153042503996
+  hidden position_0_2 38.261232723741294
+  hidden position_0_3 23.438593256042964
+  hidden linearVelocity_0 -4.291874978627664e-11 -5.375185797550138e-09 -4.0129717124326245e-10
+  hidden angularVelocity_0 7.7044839150792e-08 -6.183456787111262e-10 1.3212589845549065e-11
+  hidden position_2_0 -6.8862652734903975e-06
+  hidden rotation_3 0 0 -0.9999999999999999 6.886271415378298e-06
+  hidden position_3_0 -2.7180952539996416e-08
+  hidden rotation_4 0 1 0 2.9802322387695313e-08
+  hidden position_4_0 4.377620563425857e-07
+  hidden rotation_5 0 -1 0 4.380028979986637e-07
+  hidden position_5_0 -1.9118343753601987e-08
+  hidden position_6_0 -1.6805200775669893e-09
+  hidden position_7_0 1.6845246963499253e-10
+  hidden position_7_1 -1.1930022827400766e-11
+  hidden translation_8 0 1.6845246963499253e-10 0.09
+  hidden rotation_10 0 -0.9999999999999999 0 0.8142166306260012
+  hidden rotation_11 0 -0.9999999999999999 0 0.2842175718551766
+  hidden rotation_12 0 1 0 0.562120880663775
+  hidden rotation_13 0 -1 0 1.694147972675382
+  translation -1.4323699997867374 0.2568199973410367 0.10193771737242707
+  rotation -0.0010753221902800331 0.001042769926925856 0.999998878155904 1.5632611961140817
+  name "robot1"
+  controller "<extern>"
+  supervisor TRUE
+  bodySlot [
+    Camera {
+      translation 0.246243 0.144116 1.12968
+      rotation 0.007793693667487809 0.9999594705521315 0.004507282120997172 1.04723
+      name "color_camera"
+      width 640
+      height 480
+    }
+  ]
+}
+DEF ROBOT_2 Youbot {
+  hidden position_0_0 -1.642443896205964e-10
+  hidden position_0_1 6.0123489677223396e-09
+  hidden position_0_2 6.17457811486644e-09
+  hidden position_0_3 1.001513758418514e-08
+  hidden position_1_0 -6.999466861895352e-06
+  hidden rotation_2 0 0 -0.9999999999999999 6.999486396095689e-06
+  hidden position_2_0 2.1049407078856922e-07
+  hidden rotation_3 0 -1 0 2.1073424255447025e-07
+  hidden position_3_0 -3.287940096804757e-07
+  hidden rotation_4 0 1 0 3.2917740992269735e-07
+  hidden position_4_0 -1.9142431650026513e-08
+  hidden position_5_0 -3.596450228435758e-09
+  hidden position_6_0 1.6813412334693496e-10
+  hidden position_6_1 -1.197051498302966e-11
+  hidden translation_7 0 1.6813412334693496e-10 0.09
+  translation -0.012 0.42 0.252
+  rotation 0 0 1 1.5708
+  name "robot2"
+  controller "<extern>"
+  supervisor TRUE
+}
+DEF TILE_01 Pose {
+  translation -1.8 -1.5 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.2 0.002
+      }
+    }
+  ]
+}
+DEF DEST_YELLOW Pose {
+  translation 1.1 1.5 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.4 0.4 0.002
+      }
+    }
+  ]
+}
+DEF DEST_GREEN Pose {
+  translation 1.1 -1.5 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.4 0.4 0.002
+      }
+    }
+  ]
+}
+DEF DEST_RED Pose {
+  translation 1.7 1.5 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.4 0.4 0.002
+      }
+    }
+  ]
+}
+DEF DEST_BLUE Pose {
+  translation 1.7 -1.5 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.4 0.4 0.002
+      }
+    }
+  ]
+}
+DEF TILE_02 Pose {
+  translation -1.5 -1.49 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.2 0.002
+      }
+    }
+  ]
+}
+DEF TILE_03 Pose {
+  translation -1.2 -1.5 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.2 0.002
+      }
+    }
+  ]
+}
+DEF TILE_04 Pose {
+  translation -0.9 -1.5 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.2 0.002
+      }
+    }
+  ]
+}
+DEF TILE_05 Pose {
+  translation -1.8 -1.8 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.2 0.002
+      }
+    }
+  ]
+}
+DEF TILE_06 Pose {
+  translation -1.5 -1.8 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.2 0.002
+      }
+    }
+  ]
+}
+DEF TILE_07 Pose {
+  translation -1.2 -1.8 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.2 0.002
+      }
+    }
+  ]
+}
+DEF TILE_08 Pose {
+  translation -0.9 -1.8 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.2 0.2 0.002
+      }
+    }
+  ]
+}
+Solid {
+  translation -2.08023000000047 1.5018800000000008 0.019996075999999995
+  rotation -2.8307428054297353e-14 3.429513383890335e-14 -1 0.0014642340507722792
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.04 0.04 0.04
+      }
+    }
+  ]
+  name "yellow_cube"
+  boundingObject Box {
+    size 0.04 0.04 0.04
+  }
+  physics Physics {
+    density -1
+    mass 0.02
+  }
+  linearVelocity 1.606671639431356e-17 1.661092110930624e-17 4.4408920985006246e-17
+  angularVelocity -6.505213034913074e-16 2.3665827156630354e-30 1.0191051297454332e-16
+}
+Solid {
+  translation -1.36019000000047 1.5 0.019996075999999998
+  rotation 0.11602869161819593 -0.03307078397620525 0.9926951525864165 4.78764890992069e-16
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.04 0.04 0.04
+      }
+    }
+  ]
+  name "green_cube"
+  boundingObject Box {
+    size 0.04 0.04 0.04
+  }
+  physics Physics {
+    density -1
+    mass 0.02
+  }
+  linearVelocity -6.128198493166187e-18 3.504375809016336e-17 2.220446049250304e-17
+  angularVelocity -1.3010426069825939e-15 -1.2424559257230936e-29 1.2059888959221867e-16
+}
+Solid {
+  translation -0.9999989999998683 1.5 0.019996075999999998
+  rotation -0.008500580305476362 0.027935392237751662 0.9995735860830822 6.123768831606e-16
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.04 0.04 0.04
+      }
+    }
+  ]
+  name "blue_cube"
+  boundingObject Box {
+    size 0.04 0.04 0.04
+  }
+  physics Physics {
+    density -1
+    mass 0.02
+  }
+  linearVelocity -1.4479438757336597e-17 -7.522022344267204e-18 2.2204460492502873e-17
+  angularVelocity 5.02898827078395e-30 -1.3010426069825939e-15 -3.504782941472083e-17
+}
+Solid {
+  translation -1.7201499427022873 1.5 0.019996075999999998
+  rotation 0.06183805791994426 -0.095143865375247 0.9935409903341413 6.41110014054384e-16
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.04 0.04 0.04
+      }
+    }
+  ]
+  name "red_cube"
+  boundingObject Box {
+    size 0.04 0.04 0.04
+  }
+  physics Physics {
+    density -1
+    mass 0.02
+  }
+  linearVelocity 1.8746204681714527e-17 -5.439269252060082e-18 -2.711709361697228e-31
+  angularVelocity -1.6368863783335995e-29 6.505213034912668e-16 -1.778396066901354e-16
+}
+Solid {
+  translation 0 0 0.075
+  rotation 0 1 0 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+        roughness 1
+      }
+      geometry Box {
+        size 1.5 1.5 0.15
+      }
+    }
+  ]
+  name "central_platform"
+  boundingObject Box {
+    size 1.5 1.5 0.15
+  }
+}
+Pose {
+  translation 0 0 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+      }
+      geometry Box {
+        size 0.025 6 0.001
+      }
+    }
+  ]
+}

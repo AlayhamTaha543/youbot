@@ -1,0 +1,8 @@
+Metadata-Version: 2.1
+Name: youbot-control
+Version: 0.0.0
+Summary: KUKA YouBot control, navigation and automatic cube picking using ROS 2 and Webots.
+Maintainer: omar
+Maintainer-email: omar@todo.todo
+License: TODO: License declaration
+Provides-Extra: test

@@ -1,0 +1,27 @@
+running develop
+running egg_info
+creating youbot_control.egg-info
+writing youbot_control.egg-info/PKG-INFO
+writing dependency_links to youbot_control.egg-info/dependency_links.txt
+writing entry points to youbot_control.egg-info/entry_points.txt
+writing requirements to youbot_control.egg-info/requires.txt
+writing top-level names to youbot_control.egg-info/top_level.txt
+writing manifest file 'youbot_control.egg-info/SOURCES.txt'
+reading manifest file 'youbot_control.egg-info/SOURCES.txt'
+writing manifest file 'youbot_control.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot-control.egg-link (link to .)
+Installing pick_cube script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+Installing pick_mission script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+
+Installed /home/alayham/ros2_ws/build/youbot_control
+running symlink_data
+creating /home/alayham/ros2_ws/install/youbot_control/share/ament_index
+creating /home/alayham/ros2_ws/install/youbot_control/share/ament_index/resource_index
+creating /home/alayham/ros2_ws/install/youbot_control/share/ament_index/resource_index/packages
+symbolically linking /home/alayham/ros2_ws/build/youbot_control/resource/youbot_control -> /home/alayham/ros2_ws/install/youbot_control/share/ament_index/resource_index/packages
+symbolically linking /home/alayham/ros2_ws/build/youbot_control/package.xml -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control
+creating /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/launch
+symbolically linking /home/alayham/ros2_ws/build/youbot_control/launch/robot1_launch.py -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/launch
+creating /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/resource
+symbolically linking /home/alayham/ros2_ws/build/youbot_control/resource/youbot.urdf -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/resource

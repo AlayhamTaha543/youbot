@@ -1,0 +1,74 @@
+[1.039s] Invoking command in '/home/alayham/ros2_ws/build/youbot_control': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/alayham/ros2_ws/build/youbot_control/build
+[1.411s] running develop
+[1.645s] Removing /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot-control.egg-link (link to .)
+[1.683s] Invoked command in '/home/alayham/ros2_ws/build/youbot_control' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/alayham/ros2_ws/build/youbot_control/build
+[1.683s] Invoking command in '/home/alayham/ros2_ws/src/youbot_control': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/youbot_control build --build-base /home/alayham/ros2_ws/build/youbot_control/build install --record /home/alayham/ros2_ws/build/youbot_control/install.log --install-scripts $base/lib/youbot_control --single-version-externally-managed install_data --force
+[2.073s] running egg_info
+[2.102s] writing ../../build/youbot_control/youbot_control.egg-info/PKG-INFO
+[2.102s] writing dependency_links to ../../build/youbot_control/youbot_control.egg-info/dependency_links.txt
+[2.102s] writing entry points to ../../build/youbot_control/youbot_control.egg-info/entry_points.txt
+[2.102s] writing requirements to ../../build/youbot_control/youbot_control.egg-info/requires.txt
+[2.103s] writing top-level names to ../../build/youbot_control/youbot_control.egg-info/top_level.txt
+[2.157s] reading manifest file '../../build/youbot_control/youbot_control.egg-info/SOURCES.txt'
+[2.158s] writing manifest file '../../build/youbot_control/youbot_control.egg-info/SOURCES.txt'
+[2.158s] running build
+[2.158s] running build_py
+[2.159s] creating /home/alayham/ros2_ws/build/youbot_control/build
+[2.159s] creating /home/alayham/ros2_ws/build/youbot_control/build/lib
+[2.159s] creating /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control
+[2.159s] copying youbot_control/pick_mission.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control
+[2.159s] copying youbot_control/youbot_driver.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control
+[2.159s] copying youbot_control/__init__.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control
+[2.159s] copying youbot_control/pick_cube.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control
+[2.159s] creating /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] copying youbot_control/color_reader/color_detector.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] copying youbot_control/color_reader/test_position_mapper.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] copying youbot_control/color_reader/__init__.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] copying youbot_control/color_reader/position_mapper.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] copying youbot_control/color_reader/camera_node.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] copying youbot_control/color_reader/camera_acquisition.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] copying youbot_control/color_reader/color_converter.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] copying youbot_control/color_reader/color_reader_node.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] copying youbot_control/color_reader/sequence_validator.py -> /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader
+[2.160s] running install
+[2.169s] running install_lib
+[2.193s] creating /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+[2.193s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/pick_mission.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+[2.193s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/youbot_driver.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+[2.194s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/__init__.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+[2.194s] creating /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.194s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader/color_detector.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.194s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader/test_position_mapper.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.194s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader/__init__.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.194s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader/position_mapper.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.194s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader/camera_node.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.194s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader/camera_acquisition.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.194s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader/color_converter.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.195s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader/color_reader_node.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.195s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/color_reader/sequence_validator.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader
+[2.195s] copying /home/alayham/ros2_ws/build/youbot_control/build/lib/youbot_control/pick_cube.py -> /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control
+[2.195s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/pick_mission.py to pick_mission.cpython-312.pyc
+[2.198s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/youbot_driver.py to youbot_driver.cpython-312.pyc
+[2.206s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/__init__.py to __init__.cpython-312.pyc
+[2.206s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader/color_detector.py to color_detector.cpython-312.pyc
+[2.207s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader/test_position_mapper.py to test_position_mapper.cpython-312.pyc
+[2.208s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader/__init__.py to __init__.cpython-312.pyc
+[2.208s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader/position_mapper.py to position_mapper.cpython-312.pyc
+[2.209s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader/camera_node.py to camera_node.cpython-312.pyc
+[2.209s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader/camera_acquisition.py to camera_acquisition.cpython-312.pyc
+[2.210s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader/color_converter.py to color_converter.cpython-312.pyc
+[2.210s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader/color_reader_node.py to color_reader_node.cpython-312.pyc
+[2.210s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/color_reader/sequence_validator.py to sequence_validator.cpython-312.pyc
+[2.211s] byte-compiling /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control/pick_cube.py to pick_cube.cpython-312.pyc
+[2.214s] running install_data
+[2.214s] copying resource/youbot_control -> /home/alayham/ros2_ws/install/youbot_control/share/ament_index/resource_index/packages
+[2.214s] copying package.xml -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control
+[2.214s] copying launch/robot1_launch.py -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/launch
+[2.214s] copying resource/youbot.urdf -> /home/alayham/ros2_ws/install/youbot_control/share/youbot_control/resource
+[2.214s] running install_egg_info
+[2.240s] Copying ../../build/youbot_control/youbot_control.egg-info to /home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages/youbot_control-0.0.0-py3.12.egg-info
+[2.241s] running install_scripts
+[2.398s] Installing pick_cube script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+[2.399s] Installing pick_mission script to /home/alayham/ros2_ws/install/youbot_control/lib/youbot_control
+[2.399s] writing list of installed files to '/home/alayham/ros2_ws/build/youbot_control/install.log'
+[2.433s] Invoked command in '/home/alayham/ros2_ws/src/youbot_control' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/alayham/ros2_ws/build/youbot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/alayham/ros2_ws/install/youbot_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/youbot_control build --build-base /home/alayham/ros2_ws/build/youbot_control/build install --record /home/alayham/ros2_ws/build/youbot_control/install.log --install-scripts $base/lib/youbot_control --single-version-externally-managed install_data --force
