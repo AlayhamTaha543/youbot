@@ -11,21 +11,12 @@ regions = mapper.extract_rois(image)
 
 preview = mapper.draw_rois(image)
 
-cv2.imwrite(
-    "/tmp/tile_rois_preview.png",
-    preview
-)
+cv2.imwrite("/tmp/tile_rois_preview.png", preview)
 
 for tile_name, roi in regions.items():
 
-    cv2.imwrite(
-        f"/tmp/{tile_name}.png",
-        roi
-    )
+    cv2.imwrite(f"/tmp/{tile_name}.png", roi)
 
-    print(
-        f"{tile_name}: ROI extracted successfully "
-        f"{roi.shape}"
-    )
+    print(f"{tile_name}: ROI extracted successfully " f"{roi.shape}")
 
 print("All eight ROIs extracted successfully.")

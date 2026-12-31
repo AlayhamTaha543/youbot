@@ -12,9 +12,7 @@ import math
 import cv2
 import rclpy
 
-from .handoff_mission import (
-    CAMERA_HEIGHT, CAMERA_PITCH, CAMERA_X, CAMERA_Y, FOCAL, HandoffMission
-)
+from .handoff_mission import (CAMERA_HEIGHT, CAMERA_PITCH, CAMERA_X, CAMERA_Y, FOCAL, HandoffMission)
 from .pick_cube import GRASP, HOME, PRE_GRASP
 from .pick_mission import CUBES, PICK_DISTANCE
 
@@ -36,6 +34,7 @@ START = (LANE_X, LANE_Y, math.pi)   # where finish_handoff leaves Robot 1
 PLACE = [a + 0.25 * (b - a) for a, b in zip(GRASP, PRE_GRASP)]
 
 
+# Project a floor zone into the camera image from the given base pose.
 def ground_pixel(pose, spot):
     """Image position of a floor zone when the robot stands at pose."""
     x, y, yaw = pose
@@ -50,20 +49,16 @@ def ground_pixel(pose, spot):
     depth = forward * cp + down * sp
     below = down * cp - forward * sp
 
-    return (
-        int(320 - FOCAL * left / depth),
-        int(240 + FOCAL * below / depth)
-    )
+    return (int(320 - FOCAL * left / depth), int(240 + FOCAL * below / depth))
 
 
 class DeliverCube(HandoffMission):
 
+    # Verify that the gripper still holds the cube.
     def check_holding(self):
-        self.wait_until(
-            self.grasp_detected, lambda: self.gripper_seq,
-            'Cube still held', timeout=3.0
-        )
+        self.wait_until(self.grasp_detected, lambda: self.gripper_seq, 'Cube still held', timeout=3.0)
 
+    # Wait for a camera frame captured after the base stops.
     def fresh_image(self):
         """An image taken after the robot stopped."""
         wanted = self.image_seq + 5
@@ -73,6 +68,7 @@ class DeliverCube(HandoffMission):
         )
         return self.image
 
+    # Identify and save the four destination zones by color.
     def scan_zones(self):
         zones = {}
         unread = []
@@ -85,10 +81,7 @@ class DeliverCube(HandoffMission):
             for spot in spots:
                 u, v = ground_pixel(self.base_pose, spot)
                 color = self.color_at(image, (u, v))
-                cv2.rectangle(
-                    preview, (u - 35, v - 35), (u + 35, v + 35),
-                    (255, 255, 255), 1
-                )
+                cv2.rectangle(preview, (u - 35, v - 35), (u + 35, v + 35), (255, 255, 255), 1)
                 if color is None:
                     unread.append(spot)
                 elif color.lower() in zones:
@@ -105,15 +98,14 @@ class DeliverCube(HandoffMission):
             self.get_logger().warning(f'{missing[0]} found by elimination')
 
         if len(zones) != 4:
-            raise RuntimeError(
-                f'Only read {zones}; check /tmp/zone_scan_*.png'
-            )
+            raise RuntimeError(f'Only read {zones}; check /tmp/zone_scan_*.png')
 
         with open(ZONE_FILE, 'w') as file:
             json.dump(zones, file)
 
         return zones
 
+    # Approach the destination zone, release the cube, and return to the lane.
     def place_at(self, spot):
         x, y = spot
         side = 1.0 if y > 0 else -1.0
@@ -136,18 +128,17 @@ class DeliverCube(HandoffMission):
         self.navigate_to(x, side * 1.0, yaw)
         self.navigate_to(LANE_X, side * LANE_Y, yaw)
 
+    # Drive back to the first half for the next cube.
     def return_to_first_half(self):
         self.navigate_to(LANE_X, LANE_Y, math.pi / 2)
         self.navigate_to(-1.15, LANE_Y, math.pi / 2)
 
 
+# Deliver the held cube using scanned or saved zone locations.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('zone', choices=list(CUBES), help='Destination color')
-    parser.add_argument(
-        '--use-saved', action='store_true',
-        help='Use the zone places from the last scan'
-    )
+    parser.add_argument('--use-saved', action='store_true', help='Use the zone places from the last scan')
     args = parser.parse_args()
 
     rclpy.init()
@@ -156,14 +147,12 @@ def main():
     try:
         node.wait_for_driver()
         node.wait_until(
-            lambda: node.base_pose is not None
-            and node.base_pub.get_subscription_count() > 0,
+            lambda: node.base_pose is not None and node.base_pub.get_subscription_count() > 0,
             lambda: node.base_seq, 'Base feedback ready', timeout=15.0
         )
 
         x, y, _ = node.base_pose
-        if (math.hypot(x - START[0], y - START[1]) > 0.02
-                or not node.arm_at(HOME)):
+        if (math.hypot(x - START[0], y - START[1]) > 0.02 or not node.arm_at(HOME)):
             raise RuntimeError('Run finish_handoff first')
         node.check_holding()
 

@@ -14,30 +14,24 @@ from .sequence_validator import SequenceValidator
 
 class ColorReaderNode(Node):
 
+    # Set up the tile processing pipeline and ROS 2 camera and sequence topics.
     def __init__(self):
         super().__init__('color_reader_node')
-        self.sequence_publisher = self.create_publisher(
-            String,
-            '/robot1/color_sequence',
-            10
-        )
+        self.sequence_publisher = self.create_publisher(String, '/robot1/color_sequence', 10)
 
         self.mapper = PositionMapper()
         self.detector = ColorDetector()
         self.converter = ColorConverter()
         self.validator = SequenceValidator()
-
         self.last_published = None
 
         self.subscription = self.create_subscription(
-            Image,
-            '/robot1/robot1/color_camera/image_color',
-            self.image_callback,
-            10
+            Image, '/robot1/robot1/color_camera/image_color', self.image_callback, 10
         )
 
         self.get_logger().info('Color Reader Node started.')
 
+    # Decode a camera frame and publish the tile orders after validation.
     def image_callback(self, msg):
 
         try:
@@ -45,20 +39,9 @@ class ColorReaderNode(Node):
                 raise ValueError(f'Unsupported encoding: {msg.encoding}')
 
             raw = np.frombuffer(msg.data, dtype=np.uint8)
-
-            image = raw.reshape(
-                msg.height,
-                msg.step
-            )[:, :msg.width * 4].reshape(
-                msg.height,
-                msg.width,
-                4
-            )
-
+            image = raw.reshape(msg.height, msg.step)[:, :msg.width * 4].reshape(msg.height, msg.width, 4)
             image = cv2.cvtColor(image, cv2.COLOR_BGRA2BGR)
-
             regions = self.mapper.extract_rois(image)
-
             results = self.detector.detect_all(regions)
 
             unread = {
@@ -86,22 +69,17 @@ class ColorReaderNode(Node):
             self.sequence_publisher.publish(message)
 
             if message.data != self.last_published:
-                self.get_logger().info(
-                    f'Published validated sequence: {message.data}'
-                )
+                self.get_logger().info(f'Published validated sequence: {message.data}')
                 self.last_published = message.data
 
         except Exception as error:
-            self.get_logger().error(
-                f'Processing failed: {error}',
-                throttle_duration_sec=2.0
-            )
+            self.get_logger().error(f'Processing failed: {error}', throttle_duration_sec=2.0)
 
 
+# Spin the color reader node and clean up its ROS 2 resources on exit.
 def main(args=None):
 
     rclpy.init(args=args)
-
     node = ColorReaderNode()
 
     try:

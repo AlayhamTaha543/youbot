@@ -1,12 +1,8 @@
 class SequenceValidator:
 
-    VALID_COLORS = {
-        "RED",
-        "GREEN",
-        "BLUE",
-        "YELLOW"
-    }
+    VALID_COLORS = {"RED", "GREEN", "BLUE", "YELLOW"}
 
+    # Require each order to contain all four valid colors exactly once.
     def validate(self, sequence):
 
         if not isinstance(sequence, dict):
@@ -27,13 +23,9 @@ class SequenceValidator:
                 raise ValueError(f"Invalid or unknown color: {color}")
 
         if set(pickup) != self.VALID_COLORS:
-            raise ValueError(
-                "Pickup sequence must contain each color exactly once"
-            )
+            raise ValueError("Pickup sequence must contain each color exactly once")
 
         if set(destination) != self.VALID_COLORS:
-            raise ValueError(
-                "Destination sequence must contain each color exactly once"
-            )
+            raise ValueError("Destination sequence must contain each color exactly once")
 
         return True

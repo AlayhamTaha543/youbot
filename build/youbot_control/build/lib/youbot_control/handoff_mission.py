@@ -27,6 +27,7 @@ FOCAL = 320 / math.tan(0.7854 / 2)
 HANDOFF_POSE = (-1.15, 1.114, 0.0)
 
 
+# Project a cube spot into the camera image at the scan pose.
 def cube_pixel(spot):
     """Image position of a cube when the robot stands at SCAN_POSE."""
     forward = spot[1] - SCAN_POSE[1] - CAMERA_X
@@ -37,32 +38,27 @@ def cube_pixel(spot):
     depth = forward * c + down * s
     below = down * c - forward * s
 
-    return (
-        int(320 - FOCAL * left / depth),
-        int(240 + FOCAL * below / depth)
-    )
+    return (int(320 - FOCAL * left / depth), int(240 + FOCAL * below / depth))
 
 
 class HandoffMission(PickMission):
 
+    # Set up the color detector and subscribe to the camera feed.
     def __init__(self):
         super().__init__()
         self.image = None
         self.image_seq = 0
         self.detector = ColorDetector()
-        self.create_subscription(
-            Image,
-            '/robot1/robot1/color_camera/image_color',
-            self.image_callback,
-            10
-        )
+        self.create_subscription(Image, '/robot1/robot1/color_camera/image_color', self.image_callback, 10)
 
+    # Store the latest camera frame in BGR and advance its counter.
     def image_callback(self, msg):
         data = np.frombuffer(msg.data, dtype=np.uint8)
         # Webots publishes BGRA; drop the alpha channel.
         self.image = data.reshape(msg.height, msg.width, 4)[:, :, :3].copy()
         self.image_seq += 1
 
+    # Classify the color of saturated pixels near the projected spot.
     def color_at(self, image, pixel):
         u, v = pixel
         roi = image[max(v - 35, 0):v + 35, max(u - 35, 0):u + 35]
@@ -77,14 +73,13 @@ class HandoffMission(PickMission):
         blue, green, red = np.median(cube, axis=0)
         return self.detector.classify_color(np.array([red, green, blue]))
 
+    # Scan the cube spots and return the location of the requested color.
     def find_cube(self, color):
         self.navigate_to(*SCAN_POSE)
 
         self.wait_until(
             lambda: self.image is not None,
-            lambda: self.image_seq,
-            'Camera image',
-            timeout=10.0
+            lambda: self.image_seq, 'Camera image', timeout=10.0
         )
 
         image = self.image
@@ -94,9 +89,7 @@ class HandoffMission(PickMission):
         for spot in CUBE_SPOTS:
             u, v = cube_pixel(spot)
             found = self.color_at(image, (u, v))
-            cv2.rectangle(
-                preview, (u - 35, v - 35), (u + 35, v + 35), (255, 255, 255), 1
-            )
+            cv2.rectangle(preview, (u - 35, v - 35), (u + 35, v + 35), (255, 255, 255), 1)
             if found:
                 seen[found.lower()] = spot
 
@@ -110,17 +103,17 @@ class HandoffMission(PickMission):
             self.get_logger().warning(f'{color.upper()} found by elimination')
 
         if color not in seen:
-            raise RuntimeError(
-                f'{color.upper()} cube not seen; check /tmp/cube_scan.png'
-            )
+            raise RuntimeError(f'{color.upper()} cube not seen; check /tmp/cube_scan.png')
 
         return seen[color]
 
+    # Align with the cube at the given spot and pick it up.
     def pick_at(self, spot):
         line_y = spot[1] - PICK_DISTANCE
         self.navigate_to(spot[0], line_y, PICK_YAW)
         self.pick_from_aligned_base()
 
+    # Back away with the cube and carry it to the handoff staging pose.
     def carry_to_platform(self, spot):
         # Arm up first, so it stays above the platform edge.
         self.move_arm(HOME, 'Carry to home')
@@ -129,19 +122,15 @@ class HandoffMission(PickMission):
         self.navigate_to(*HANDOFF_POSE)
 
         self.wait_until(
-            self.grasp_detected,
-            lambda: self.gripper_seq,
-            'Cube still held at platform',
-            timeout=3.0
+            self.grasp_detected, lambda: self.gripper_seq,
+            'Cube still held at platform', timeout=3.0
         )
 
 
+# Find and pick the requested cube, then stage it for handoff.
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        'color', nargs='?',
-        help='Cube to hand over; leave empty to read the tiles'
-    )
+    parser.add_argument('color', nargs='?', help='Cube to hand over; leave empty to read the tiles')
     args = parser.parse_args()
 
     rclpy.init()
@@ -152,8 +141,7 @@ def main():
         if color:
             node.wait_for_driver()
             node.wait_until(
-                lambda: node.base_pose is not None
-                and node.base_pub.get_subscription_count() > 0,
+                lambda: node.base_pose is not None and node.base_pub.get_subscription_count() > 0,
                 lambda: node.base_seq, 'Base feedback ready', timeout=15.0
             )
         else:

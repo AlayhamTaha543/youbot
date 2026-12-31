@@ -45,6 +45,7 @@ R2_Q1 = -0.320
 R2_HIGH = [0.276, 0.045, -0.843, -1.775, 1.807]
 
 
+# Set joint 1 to face the second half while preserving the other angles.
 def turned(q):
     return [R2_Q1] + q[1:]
 
@@ -53,12 +54,14 @@ def turned(q):
 R2_STANDBY = turned(R2_HIGH)
 
 
+# Turn with the arm upright before extending to the target.
 def turn_then_reach(robot, target, name):
     """Rotate with the arm upright first, then extend."""
     robot.move_arm([target[0], 0.0, 0.0, 0.0, target[4]], f'{name} turn')
     robot.move_arm(target, f'{name} reach')
 
 
+# Check Robot 1's grasp if it was holding a cube.
 def check_cube(r1, holding):
     if holding:
         r1.wait_until(
@@ -67,6 +70,7 @@ def check_cube(r1, holding):
         )
 
 
+# Position both robots and optionally transfer the cube and move Robot 1 clear.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -77,10 +81,7 @@ def main():
         '--transfer', action='store_true',
         help='Pass the cube to Robot 2 (includes --approach)'
     )
-    parser.add_argument(
-        '--clear', action='store_true',
-        help='After the transfer, move Robot 1 away'
-    )
+    parser.add_argument('--clear', action='store_true', help='After the transfer, move Robot 1 away')
     parser.add_argument(
         '--cross', action='store_true',
         help='After --clear, drive Robot 1 to the second half'
@@ -97,8 +98,7 @@ def main():
         r1.wait_for_driver()
         r2.wait_for_driver()
         r1.wait_until(
-            lambda: r1.base_pose is not None
-            and r1.base_pub.get_subscription_count() > 0,
+            lambda: r1.base_pose is not None and r1.base_pub.get_subscription_count() > 0,
             lambda: r1.base_seq, 'Base feedback ready', timeout=15.0
         )
         r2.wait_until(
@@ -108,8 +108,7 @@ def main():
 
         # The arm angles only fit this one Robot 2 pose.
         x, y, yaw = r2.base_pose
-        if (math.hypot(x - R2_POSE[0], y - R2_POSE[1]) > 0.01
-                or abs(yaw - R2_POSE[2]) > 0.02):
+        if (math.hypot(x - R2_POSE[0], y - R2_POSE[1]) > 0.01 or abs(yaw - R2_POSE[2]) > 0.02):
             raise RuntimeError(
                 f'Robot 2 is at ({x:.3f}, {y:.3f}, '
                 f'{math.degrees(yaw):.1f} deg); fix the world file'
@@ -117,13 +116,9 @@ def main():
 
         standby = r2.arm_at(R2_STANDBY)
         if not (r1.arm_at(HOME) and (standby or r2.arm_at(HOME))):
-            raise RuntimeError(
-                'Robot 1 arm must be at HOME, Robot 2 at HOME or standby'
-            )
+            raise RuntimeError('Robot 1 arm must be at HOME, Robot 2 at HOME or standby')
         if r1.base_pose[0] > -1.10:
-            raise RuntimeError(
-                'Robot 1 must start left of x = -1.10; reload the world'
-            )
+            raise RuntimeError('Robot 1 must start left of x = -1.10; reload the world')
 
         holding = r1.grasp_detected()
         r1.get_logger().info(f'Robot 1 holding a cube: {holding}')
@@ -157,10 +152,7 @@ def main():
         r1.open_gripper()
         for i, target in enumerate(R2_LIFT, 1):
             r2.move_arm(target, f'Robot 2 lift {i}/4')
-            r2.wait_until(
-                r2.grasp_detected, lambda: r2.gripper_seq,
-                'Robot 2 holds the cube', timeout=3.0
-            )
+            r2.wait_until(r2.grasp_detected, lambda: r2.gripper_seq, 'Robot 2 holds the cube', timeout=3.0)
 
         r1.get_logger().info('TRANSFER R1 -> R2 SUCCESS')
 

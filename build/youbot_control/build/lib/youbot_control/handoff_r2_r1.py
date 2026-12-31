@@ -9,22 +9,20 @@ import math
 
 import rclpy
 
-from .handoff_r1_r2 import (
-    R1_CROSS, R1_SECOND, R2_APPROACH, R2_HIGH, R2_POSE, R2_STANDOFF, turned
-)
+from .handoff_r1_r2 import (R1_CROSS, R1_SECOND, R2_APPROACH, R2_HIGH, R2_POSE, R2_STANDOFF, turned)
 from .pick_mission import PickMission
 
 
 # Corrected from the measured cube position in Webots.
 R1_MEET = (0.321, 1.094, math.pi)
 
+
+# Confirm a stable grasp for the named robot.
 def check_cube(robot, name):
-    robot.wait_until(
-        robot.grasp_detected, lambda: robot.gripper_seq,
-        f'{name} holds the cube', timeout=3.0
-    )
+    robot.wait_until(robot.grasp_detected, lambda: robot.gripper_seq, f'{name} holds the cube', timeout=3.0)
 
 
+# Transfer the cube from Robot 2 back to Robot 1 in the second half.
 def main():
     rclpy.init()
     r1 = PickMission('robot1')
@@ -34,8 +32,7 @@ def main():
         r1.wait_for_driver()
         r2.wait_for_driver()
         r1.wait_until(
-            lambda: r1.base_pose is not None
-            and r1.base_pub.get_subscription_count() > 0,
+            lambda: r1.base_pose is not None and r1.base_pub.get_subscription_count() > 0,
             lambda: r1.base_seq, 'Base feedback ready', timeout=15.0
         )
         r2.wait_until(

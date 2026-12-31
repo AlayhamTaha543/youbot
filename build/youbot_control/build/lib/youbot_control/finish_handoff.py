@@ -9,9 +9,7 @@ import math
 import rclpy
 from std_msgs.msg import Float64MultiArray
 
-from .handoff_r1_r2 import (
-    R1_SECOND, R2_POSE, R2_STANDBY, R2_STANDOFF, turned
-)
+from .handoff_r1_r2 import (R1_SECOND, R2_POSE, R2_STANDBY, R2_STANDOFF, turned)
 from .handoff_r2_r1 import R1_MEET, check_cube
 from .pick_cube import HOME
 from .pick_mission import PickMission
@@ -21,6 +19,7 @@ R1_AWAY = (0.62, 1.114, math.pi)
 R1_LANE = (1.25, 1.114, math.pi)
 
 
+# Retract Robot 2 and drive Robot 1 away carrying the cube.
 def main():
     rclpy.init()
     r1 = PickMission('robot1')
@@ -30,8 +29,7 @@ def main():
         r1.wait_for_driver()
         r2.wait_for_driver()
         r1.wait_until(
-            lambda: r1.base_pose is not None
-            and r1.base_pub.get_subscription_count() > 0,
+            lambda: r1.base_pose is not None and r1.base_pub.get_subscription_count() > 0,
             lambda: r1.base_seq, 'Base feedback ready', timeout=15.0
         )
         r2.wait_until(

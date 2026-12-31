@@ -25,14 +25,11 @@ STAGE_YAW = math.pi
 
 class LoadMission(PickMission):
 
+    # Verify that gripper feedback still indicates a held cube.
     def check_holding(self):
-        self.wait_until(
-            self.grasp_detected,
-            lambda: self.gripper_seq,
-            'Cube still held',
-            timeout=3.0
-        )
+        self.wait_until(self.grasp_detected, lambda: self.gripper_seq, 'Cube still held', timeout=3.0)
 
+    # Place the held cube in the selected plate slot.
     def place_on_plate(self, slot):
         hover, release = PLATE_SLOTS[slot]
 
@@ -45,6 +42,7 @@ class LoadMission(PickMission):
         self.move_arm(hover, 'Leave slot')
         self.move_arm(HOME, 'Arm home')
 
+    # Pick cubes in color order and load them onto the plate.
     def load_cubes(self, colors):
         target_y = CUBES[colors[0]][1] - PICK_DISTANCE
 
@@ -52,15 +50,14 @@ class LoadMission(PickMission):
         self.navigate_to(-1.5, target_y, PICK_YAW)
 
         for slot, color in enumerate(colors):
-            self.get_logger().info(
-                f'Loading {color.upper()} into slot {slot + 1}'
-            )
+            self.get_logger().info(f'Loading {color.upper()} into slot {slot + 1}')
             self.navigate_to(CUBES[color][0], target_y, PICK_YAW)
             self.pick_from_aligned_base()
             self.place_on_plate(slot)
 
         self.navigate_to(-1.5, target_y, PICK_YAW)
 
+    # Drive the loaded robot to its staging pose beside the platform.
     def drive_to_stage(self):
         self.navigate_to(-1.5, STAGE_Y, PICK_YAW)
         self.navigate_to(-1.5, STAGE_Y, STAGE_YAW)
@@ -68,13 +65,10 @@ class LoadMission(PickMission):
         self.get_logger().info('Arrived at stage with cubes loaded.')
 
 
+# Load the requested or camera-selected cubes and stage the robot.
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        'colors',
-        nargs='*',
-        help='Test colors; leave empty to use the camera sequence'
-    )
+    parser.add_argument('colors', nargs='*', help='Test colors; leave empty to use the camera sequence')
     args = parser.parse_args()
 
     if (len(args.colors) > len(PLATE_SLOTS)

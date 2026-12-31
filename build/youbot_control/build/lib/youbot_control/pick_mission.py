@@ -33,19 +33,19 @@ MAX_LINEAR_SPEED = 0.18
 MAX_ANGULAR_SPEED = 0.35
 
 
+# Limit a value to the symmetric bounds around zero.
 def clamp(value, limit):
     return max(-limit, min(limit, value))
 
 
+# Wrap an angle to the principal range around zero.
 def normalize_angle(angle):
-    return math.atan2(
-        math.sin(angle),
-        math.cos(angle)
-    )
+    return math.atan2(math.sin(angle), math.cos(angle))
 
 
 class PickMission(CubePicker):
 
+    # Set up base control, pose feedback, and color sequence input.
     def __init__(self, robot='robot1'):
 
         super().__init__(robot)
@@ -53,27 +53,18 @@ class PickMission(CubePicker):
         self.base_pose = None
         self.base_seq = 0
 
-        self.base_pub = self.create_publisher(
-            Twist,
-            f'/{robot}/cmd_vel',
-            10
-        )
+        self.base_pub = self.create_publisher(Twist, f'/{robot}/cmd_vel', 10)
 
         self.base_sub = self.create_subscription(
-            Float64MultiArray,
-            f'/{robot}/base_pose',
-            self.base_callback,
-            10
+            Float64MultiArray, f'/{robot}/base_pose', self.base_callback, 10
         )
         self.color_sequence = None
 
         self.color_sequence_sub = self.create_subscription(
-            String,
-            '/robot1/color_sequence',
-            self.color_sequence_callback,
-            10
+            String, '/robot1/color_sequence', self.color_sequence_callback, 10
         )
 
+    # Store a valid base pose and advance its feedback counter.
     def base_callback(self, msg):
 
         if len(msg.data) != 4:
@@ -85,6 +76,7 @@ class PickMission(CubePicker):
         self.base_pose = list(msg.data[1:4])
         self.base_seq += 1
 
+    # Publish linear and angular velocity commands to the base.
     def send_velocity(self, vx=0.0, vy=0.0, wz=0.0):
 
         msg = Twist()
@@ -95,10 +87,11 @@ class PickMission(CubePicker):
 
         self.base_pub.publish(msg)
 
+    # Send a zero velocity command to stop the base.
     def stop_base(self):
-
         self.send_velocity()
 
+    # Drive to the target pose using base feedback and stop on exit.
     def navigate_to(self, tx, ty, target_yaw):
 
         self.get_logger().info(
@@ -117,41 +110,24 @@ class PickMission(CubePicker):
 
             while rclpy.ok() and time.monotonic() < deadline:
 
-                rclpy.spin_once(
-                    self,
-                    timeout_sec=0.1
-                )
+                rclpy.spin_once(self, timeout_sec=0.1)
 
                 if self.base_seq == last_seq:
-
                     if time.monotonic() - last_feedback > 3.0:
-                        raise RuntimeError(
-                            'Base pose feedback lost'
-                        )
-
+                        raise RuntimeError('Base pose feedback lost')
                     continue
 
                 last_seq = self.base_seq
                 last_feedback = time.monotonic()
 
                 x, y, yaw = self.base_pose
-
                 ex = tx - x
                 ey = ty - y
 
                 distance = math.hypot(ex, ey)
-
-                yaw_error = normalize_angle(
-                    target_yaw - yaw
-                )
-
-                position_ok = (
-                    distance <= POSITION_TOLERANCE
-                )
-
-                yaw_ok = (
-                    abs(yaw_error) <= YAW_TOLERANCE
-                )
+                yaw_error = normalize_angle(target_yaw - yaw)
+                position_ok = (distance <= POSITION_TOLERANCE)
+                yaw_ok = (abs(yaw_error) <= YAW_TOLERANCE)
 
                 if position_ok and yaw_ok:
 
@@ -174,67 +150,43 @@ class PickMission(CubePicker):
                 stable = 0
 
                 if position_ok:
-
                     vx = 0.0
                     vy = 0.0
 
                 else:
-
-                    speed = min(
-                        MAX_LINEAR_SPEED,
-                        max(0.02, 1.2 * distance)
-                    )
-
+                    speed = min(MAX_LINEAR_SPEED, max(0.02, 1.2 * distance))
                     world_vx = speed * ex / distance
                     world_vy = speed * ey / distance
 
                     # World frame -> robot local frame.
-                    vx = (
-                        math.cos(yaw) * world_vx
-                        + math.sin(yaw) * world_vy
-                    )
-
-                    vy = (
-                        -math.sin(yaw) * world_vx
-                        + math.cos(yaw) * world_vy
-                    )
+                    vx = (math.cos(yaw) * world_vx + math.sin(yaw) * world_vy)
+                    vy = (-math.sin(yaw) * world_vx + math.cos(yaw) * world_vy)
 
                 if yaw_ok:
-
                     wz = 0.0
 
                 else:
-
-                    wz = clamp(
-                        1.5 * yaw_error,
-                        MAX_ANGULAR_SPEED
-                    )
-
+                    wz = clamp(1.5 * yaw_error, MAX_ANGULAR_SPEED)
                     if abs(wz) < 0.025:
-                        wz = math.copysign(
-                            0.025, yaw_error
-                        )
+                        wz = math.copysign(0.025, yaw_error)
 
                 self.send_velocity(vx, vy, wz)
 
-            raise RuntimeError(
-                'Navigation timeout'
-            )
+            raise RuntimeError('Navigation timeout')
 
         finally:
-
             self.stop_base()
-############=======
+
+    # Validate the tile color orders and cache them in lowercase.
     def color_sequence_callback(self, msg):
+
         try:
             sequence = json.loads(msg.data)
-
             if not isinstance(sequence, dict):
                 raise ValueError('Sequence must be a JSON object')
 
             pickup = sequence.get('pickup_order')
             destination = sequence.get('destination_order')
-
             valid_colors = set(CUBES.keys())
 
             if not isinstance(pickup, list) or len(pickup) != 4:
@@ -253,7 +205,6 @@ class PickMission(CubePicker):
                 raise ValueError('Invalid destination colors')
 
             previous = self.color_sequence
-
             self.color_sequence = {
                 'pickup_order': pickup,
                 'destination_order': destination
@@ -261,161 +212,98 @@ class PickMission(CubePicker):
 
             # The reader repeats itself; log only changes.
             if self.color_sequence != previous:
-                self.get_logger().info(
-                    f'Received color sequence: {self.color_sequence}'
-                )
+                self.get_logger().info(f'Received color sequence: {self.color_sequence}')
 
         except (ValueError, TypeError, KeyError) as error:
-            self.get_logger().error(
-                f'Rejected color sequence: {error}'
-            )
+            self.get_logger().error(f'Rejected color sequence: {error}')
 
-
+    # Wait for the color reader to provide a valid sequence.
     def wait_for_color_sequence(self, timeout=90.0):
-        self.get_logger().info(
-            'Waiting for validated color sequence...'
-        )
 
+        self.get_logger().info('Waiting for validated color sequence...')
         deadline = time.monotonic() + timeout
-
         while rclpy.ok() and time.monotonic() < deadline:
             rclpy.spin_once(self, timeout_sec=0.1)
-
             if self.color_sequence is not None:
-                self.get_logger().info(
-                    'Color sequence received successfully.'
-                )
+                self.get_logger().info('Color sequence received successfully.')
                 return self.color_sequence
 
         raise RuntimeError('Timed out waiting for color sequence')
 
+    # Return the arm home and drive into the clear start corridor.
     def go_to_start(self):
         """Drive from where the robot is now to the safe corridor."""
         if not self.arm_at(HOME):
             self.move_arm(HOME, 'Arm home')
 
         x, y, yaw = self.base_pose
-
         if x > 0 or (x > -0.9 and abs(y) < 1.05):
-            raise RuntimeError(
-                'Robot is too close to the platform; move it back first'
-            )
+            raise RuntimeError('Robot is too close to the platform; move it back first')
 
         # x = -1.5 is clear of the platform for every y.
         self.navigate_to(-1.5, y, yaw)
         self.navigate_to(-1.5, 0.0, yaw)
 
+    # Align the base with the selected cube and run the pick sequence.
     def pick_color(self, color):
 
-            self.wait_for_driver()
+        self.wait_for_driver()
+        self.wait_until(
+            lambda: self.base_pose is not None and self.base_pub.get_subscription_count() > 0,
+            lambda: self.base_seq, 'Base feedback ready', timeout=15.0
+        )
 
-            self.wait_until(
-                lambda: (
-                    self.base_pose is not None
-                    and self.base_pub.get_subscription_count() > 0
-                ),
-                lambda: self.base_seq,
-                'Base feedback ready',
-                timeout=15.0
-            )
+        self.go_to_start()
 
-            self.go_to_start()
+        cube_x, cube_y = CUBES[color]
+        target_x = cube_x
+        target_y = cube_y - PICK_DISTANCE
+        self.get_logger().info(f'Target cube: {color.upper()}')
 
-            cube_x, cube_y = CUBES[color]
+        # 1. Rotate in the initial free area.
+        self.navigate_to(-1.5, 0.0, PICK_YAW)
 
-            target_x = cube_x
-            target_y = cube_y - PICK_DISTANCE
+        # 2. Move alongside the platform.
+        self.navigate_to(-1.5, target_y, PICK_YAW)
 
-            self.get_logger().info(
-                f'Target cube: {color.upper()}'
-            )
+        # 3. Align with the selected cube.
+        self.navigate_to(target_x, target_y, PICK_YAW)
+        self.stop_base()
 
-            # 1. Rotate in the initial free area.
-            self.navigate_to(
-                -1.5, 0.0, PICK_YAW
-            )
+        # 4. Reuse the verified picking sequence.
+        self.pick_from_aligned_base()
+        self.get_logger().info(f'PICK MISSION SUCCESS: {color.upper()}')
 
-            # 2. Move alongside the platform.
-            self.navigate_to(
-                -1.5, target_y, PICK_YAW
-            )
-
-            # 3. Align with the selected cube.
-            self.navigate_to(
-                target_x, target_y, PICK_YAW
-            )
-
-            self.stop_base()
-
-            # 4. Reuse the verified picking sequence.
-            self.pick_from_aligned_base()
-
-            self.get_logger().info(
-                f'PICK MISSION SUCCESS: {color.upper()}'
-            )
-    ############Alayham##############
+    # Move the camera into position and clear earlier color readings.
     def move_to_observation_position(self):
 
-            self.get_logger().info(
-                'Moving to color observation position...'
-            )
+        self.get_logger().info('Moving to color observation position...')
+        self.wait_for_driver()
+        self.wait_until(
+            lambda: self.base_pose is not None and self.base_pub.get_subscription_count() > 0,
+            lambda: self.base_seq, 'Base feedback ready', timeout=15.0
+        )
 
-            self.wait_for_driver()
+        self.go_to_start()
+        self.navigate_to(OBSERVATION_X, OBSERVATION_Y, OBSERVATION_YAW)
 
-            self.wait_until(
-                lambda: (
-                    self.base_pose is not None
-                    and self.base_pub.get_subscription_count() > 0
-                ),
-                lambda: self.base_seq,
-                'Base feedback ready',
-                timeout=15.0
-            )
+        # Ignore anything read while the camera was still moving.
+        self.color_sequence = None
+        self.stop_base()
+        self.get_logger().info('Robot reached observation position.')
 
-            self.go_to_start()
 
-            self.navigate_to(
-                OBSERVATION_X,
-                OBSERVATION_Y,
-                OBSERVATION_YAW
-            )
-
-            # Ignore anything read while the camera was still moving.
-            self.color_sequence = None
-
-            self.stop_base()
-
-            self.get_logger().info(
-                'Robot reached observation position.'
-            )
-
+# Run a pick, observation, or automatic color-reading command.
 def main():
 
     parser = argparse.ArgumentParser()
-#####===========Alayham Changed here for testing observation navigation===
-    parser.add_argument(
-    'color',
-    nargs='?',
-    choices=list(CUBES)
-    )
-    parser.add_argument(
-        '--auto',
-        action='store_true',
-        help='Navigate to observation position and wait for color sequence'
-    )
-    parser.add_argument(
-        '--observe',
-        action='store_true'
-    )
-
-    parser.add_argument(
-        '--robot', default='robot1', choices=['robot1', 'robot2']
-    )
+    parser.add_argument('color', nargs='?', choices=list(CUBES))
+    parser.add_argument('--auto', action='store_true', help='Navigate to observation position and wait for color sequence')
+    parser.add_argument('--observe', action='store_true')
+    parser.add_argument('--robot', default='robot1', choices=['robot1', 'robot2'])
 
     args = parser.parse_args()
-
     rclpy.init(args=[])
-
     node = PickMission(args.robot)
 
     try:
@@ -423,14 +311,8 @@ def main():
         if args.auto:
             node.move_to_observation_position()
             sequence = node.wait_for_color_sequence()
-
-            node.get_logger().info(
-                f'Pickup order: {sequence["pickup_order"]}'
-            )
-
-            node.get_logger().info(
-                f'Destination order: {sequence["destination_order"]}'
-            )
+            node.get_logger().info(f'Pickup order: {sequence["pickup_order"]}')
+            node.get_logger().info(f'Destination order: {sequence["destination_order"]}')
 
         elif args.observe:
             node.move_to_observation_position()
@@ -439,15 +321,12 @@ def main():
             node.pick_color(args.color)
 
         else:
-            parser.error(
-                'Specify a cube color, --observe, or --auto'
-            )
+            parser.error('Specify a cube color, --observe, or --auto')
+
         return 0
 
     except RuntimeError as error:
-
         node.get_logger().error(str(error))
-
         node.get_logger().error(
             f'Base pose: {node.base_pose}, '
             f'Fingers: {node.fingers}, '

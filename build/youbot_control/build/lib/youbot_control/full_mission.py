@@ -1,15 +1,9 @@
-
-"""Deliver all four cubes. Needs the launch file and color_reader running.
-
-The tiles are read once. The zones are scanned with the first cube only.
-"""
 import subprocess
-
 import rclpy
-
 from .pick_mission import PickMission
 
 
+# Move to the observation pose and read the tile orders.
 def read_tiles():
     rclpy.init()
     node = PickMission()
@@ -22,6 +16,7 @@ def read_tiles():
         rclpy.shutdown()
 
 
+# Run one ROS 2 mission stage and raise if it fails.
 def run(*command):
     """Run one stage and stop the mission if it fails."""
     print(f'=== {" ".join(command)} ===', flush=True)
@@ -30,12 +25,11 @@ def run(*command):
         raise RuntimeError(f'{command[0]} failed')
 
 
+# Run the handoff and delivery stages for each cube and destination pair.
 def main():
     try:
         sequence = read_tiles()
-        orders = zip(
-            sequence['pickup_order'], sequence['destination_order']
-        )
+        orders = zip(sequence['pickup_order'], sequence['destination_order'])
 
         for number, (cube, zone) in enumerate(orders, 1):
             print(f'CUBE {number}/4: {cube} -> {zone} zone', flush=True)
