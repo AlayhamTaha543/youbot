@@ -1,4 +1,4 @@
-# robotictreehashset
+
 """Robot 1 places the cube it holds in the zone of the given color.
 
 Run after "finish_handoff". The first time, Robot 1 reads the four zone

@@ -1,4 +1,4 @@
-# robotictreehashset
+
 """Robot 1 -> Robot 2 handoff of one cube.
 
 Without --transfer no gripper closes on or releases the cube.
