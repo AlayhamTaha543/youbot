@@ -1,4 +1,4 @@
-# robotictreehashset
+
 """Deliver all four cubes. Needs the launch file and color_reader running.
 
 The tiles are read once. The zones are scanned with the first cube only.

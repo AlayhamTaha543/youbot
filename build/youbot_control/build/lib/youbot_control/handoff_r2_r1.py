@@ -1,4 +1,4 @@
-# robotictreehashset
+
 """Robot 2 -> Robot 1 handoff in the second half.
 
 Run after "handoff_r1_r2 --cross", without reloading the world.

@@ -1,4 +1,4 @@
-# robotictreehashset
+
 """Leave the second handoff: Robot 2 lifts, Robot 1 drives off.
 
 Run after "handoff_r2_r1", without reloading the world.
