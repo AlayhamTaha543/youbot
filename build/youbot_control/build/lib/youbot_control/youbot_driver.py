@@ -215,7 +215,7 @@ class YoubotDriver:
         self.arm_sensors = [self.robot.getDevice(name + 'sensor') for name in self.arm_names]
 
         for motor in self.arm_motors:
-            motor.setVelocity(0.3)
+            motor.setVelocity(0.4)
 
         for sensor in self.arm_sensors:
             sensor.enable(self.timestep)
