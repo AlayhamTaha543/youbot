@@ -1,9 +1,4 @@
 
-"""Leave the second handoff: Robot 2 lifts, Robot 1 drives off.
-
-Run after "handoff_r2_r1", without reloading the world.
-Robot 1 keeps the cube and stays in the second half.
-"""
 import math
 
 import rclpy
@@ -13,6 +8,7 @@ from .handoff_r1_r2 import (R1_SECOND, R2_POSE, R2_STANDBY, R2_STANDOFF, turned)
 from .handoff_r2_r1 import R1_MEET, check_cube
 from .pick_cube import HOME
 from .pick_mission import PickMission
+from .robot_communication import init_communication
 
 # Both toward +x, away from the line. The arm folds after the first.
 R1_AWAY = (0.62, 1.114, math.pi)
@@ -26,6 +22,7 @@ def main():
     r2 = PickMission('robot2')
 
     try:
+        link1, link2 = init_communication(r1, r2)
         r1.wait_for_driver()
         r2.wait_for_driver()
         r1.wait_until(
@@ -49,6 +46,7 @@ def main():
 
         # Lift Robot 2 clear of the cube; it waits there for the next one.
         r2.move_arm(R2_STANDBY, 'Robot 2 lift')
+        link2.send_to(link1, 'ARM_CLEAR')
 
         r1.navigate_to(*R1_AWAY)
         check_cube(r1, 'Robot 1')
@@ -58,6 +56,7 @@ def main():
         r1.move_arm(HOME, 'Robot 1 carry pose')
         check_cube(r1, 'Robot 1')
 
+        link1.send_to(link2, 'TRANSFER_COMPLETE')
         r1.get_logger().info('HANDOFF FINISHED')
         return 0
 

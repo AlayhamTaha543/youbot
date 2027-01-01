@@ -15,6 +15,7 @@ import rclpy
 
 from .pick_cube import HOME
 from .pick_mission import PickMission
+from .robot_communication import init_communication
 
 # Robot 1 base poses on the way to the meeting point (x, y, yaw).
 ROUTE = [(-1.15, 1.114, 0.0), (-0.32, 1.114, 0.0)]
@@ -95,6 +96,7 @@ def main():
     r2 = PickMission('robot2')
 
     try:
+        link1, link2 = init_communication(r1, r2)
         r1.wait_for_driver()
         r2.wait_for_driver()
         r1.wait_until(
@@ -132,6 +134,10 @@ def main():
         turn_then_reach(r1, R1_HANDOFF, 'Robot 1')
         check_cube(r1, holding)
 
+        # Robot 1 is ready to hand off the cube
+        if args.transfer:
+            link1.send_to(link2, 'READY_TO_HANDOVER')
+
         r2.open_gripper()
         if standby:
             r2.move_arm(R2_HIGH, 'Robot 2 swing back')
@@ -148,12 +154,24 @@ def main():
             r1.get_logger().info('HANDOFF POSITION REACHED')
             return 0
 
+        # Robot 2 is ready to recieve the cube
+        link2.send_to(link1, 'READY_TO_RECEIVE')
+
+        # Robot 2 has gripped the cube
         r2.close_gripper()          # raises if the grip is not confirmed
+        link2.send_to(link1, 'CUBE_GRASPED')
+
+        # Robot 1 opens its gripper and release ethe cube 
         r1.open_gripper()
+        link1.send_to(link2, 'CUBE_RELEASED')
+
+
         for i, target in enumerate(R2_LIFT, 1):
             r2.move_arm(target, f'Robot 2 lift {i}/4')
             r2.wait_until(r2.grasp_detected, lambda: r2.gripper_seq, 'Robot 2 holds the cube', timeout=3.0)
 
+        # Robot 2 has lifted the cube clear of Robot 1's open fingers
+        link2.send_to(link1, 'TRANSFER_COMPLETE')
         r1.get_logger().info('TRANSFER R1 -> R2 SUCCESS')
 
         if args.clear:
@@ -164,11 +182,13 @@ def main():
             )
             r1.get_logger().info('ROBOT 1 CLEAR')
 
+        # Robot 1 Crossed to the second half
         if args.cross:
             # Joint 1 turns away from Robot 2 before the base turns.
             r1.move_arm(R1_SECOND, 'Robot 1 swing arm')
             for pose in R1_CROSS:
                 r1.navigate_to(*pose)
+            link1.send_to(link2, 'CROSSED')
             r1.get_logger().info('ROBOT 1 IN SECOND HALF')
 
         return 0

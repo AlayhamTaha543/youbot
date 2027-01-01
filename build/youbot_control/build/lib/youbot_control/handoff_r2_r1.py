@@ -11,6 +11,7 @@ import rclpy
 
 from .handoff_r1_r2 import (R1_CROSS, R1_SECOND, R2_APPROACH, R2_HIGH, R2_POSE, R2_STANDOFF, turned)
 from .pick_mission import PickMission
+from .robot_communication import init_communication
 
 
 # Corrected from the measured cube position in Webots.
@@ -29,6 +30,7 @@ def main():
     r2 = PickMission('robot2')
 
     try:
+        link1, link2 = init_communication(r1, r2)
         r1.wait_for_driver()
         r2.wait_for_driver()
         r1.wait_until(
@@ -55,7 +57,12 @@ def main():
         r2.move_arm(turned(R2_HIGH), 'Robot 2 swing')
         check_cube(r2, 'Robot 2')
 
+        # Robot 2 is ready to hand off the cube
+        link2.send_to(link1, 'READY_TO_HANDOVER')
         r1.navigate_to(*R1_MEET)
+
+        # Robot 1 is ready to receive the cube
+        link1.send_to(link2, 'READY_TO_RECEIVE')
 
         down = [turned(q) for q in [R2_STANDOFF] + R2_APPROACH]
         dz = -0.02
@@ -64,12 +71,21 @@ def main():
         for i, target in enumerate(down, 1):
             r2.move_arm(target, f'Robot 2 lower {i}/{len(down)}')
 
+        # Robot 1 has grapped the cube
         r1.close_gripper()          # raises if the grip is not confirmed
+        link1.send_to(link2, 'CUBE_GRASPED')
+
+        # Robot 2 opens its gripper and releases the cube
         r2.open_gripper()
+        link2.send_to(link1, 'CUBE_RELEASED')
+
         for i, target in enumerate(down[-2::-1], 1):
             r2.move_arm(target, f'Robot 2 retract {i}/{len(down) - 1}')
             check_cube(r1, 'Robot 1')
 
+        # Robot 2 has retracted its arm clear of Robot 1's closed fingers
+        link2.send_to(link1, 'RETRACTED')
+        
         r1.get_logger().info('TRANSFER R2 -> R1 SUCCESS')
         return 0
 
